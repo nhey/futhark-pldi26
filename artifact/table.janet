@@ -39,28 +39,29 @@
 
 # Static metadata for the evaluation table.
 # Properties: FP = FiltPart, InvFP = FiltPartInv, Inj = Injective, Equiv = Equiv
-# #S = number of scatter operations; #A = number of non-trivial annotations.
-# :tex-name is used in LaTeX rows; :properties-tex uses ~ for non-breaking spaces.
+# #S = number of scatter operations (including the mk_flag_array helper's);
+# #A = number of non-trivial annotations; #U = unique annotations up to renaming.
+# :tex-name and :properties-tex are used in LaTeX rows (matching the thesis table).
 # ------------------------------------------------------------------------------
 (def program-order
-  [:max-match :mis :fft :primes :kmeans-ker
-   :partition :partition3 :seg-part :filter :filter-irreg :quickhull :bfs :lavaMD :srad])
+  [:max-match :mis :bfs :quickhull :fft :primes :lavaMD :srad :kmeans-ker
+   :partition :partition3 :seg-part :filter :filter-irreg])
 
 (def program-meta
-  {:max-match    {:md "max_match"     :tex-name `$\mathsf{max\_match}$`     :properties "Range, Equiv, Inj, FP" :properties-tex `Range,~Equiv,~Inj,~FP` :num-s 6 :num-a 14}
-   :mis          {:md "MIS"           :tex-name `$\mathsf{MIS}$`            :properties "Range"                 :properties-tex `Range`                  :num-s 3 :num-a 35}
-   :fft          {:md "FFT"           :tex-name `$\mathsf{FFT}$`            :properties "Inj"                   :properties-tex `Inj`                    :num-s 1 :num-a 1}
-   :primes       {:md "primes"        :tex-name `$\mathsf{primes}$`         :properties "Range, FP"             :properties-tex `Range,~FP`              :num-s 2 :num-a 12}
-   :kmeans-ker   {:md "kmeans_ker"    :tex-name `$\mathsf{kmeans\_ker}$`    :properties "Range"                 :properties-tex `Range`                  :num-s 0 :num-a 3}
-   :partition    {:md "partition"     :tex-name `$\mathsf{partition}$`      :properties "Equiv, FP"             :properties-tex `Equiv,~FP`              :num-s 1 :num-a 1}
-   :partition3   {:md "partition3"    :tex-name `$\mathsf{partition3}$`     :properties "Equiv, FP"             :properties-tex `Equiv,~FP`              :num-s 1 :num-a 2}
-   :seg-part     {:md "seg_partition" :tex-name `$\mathsf{seg\_partition}$` :properties "Range, Equiv, FP"      :properties-tex `Range,~Equiv,~FP`       :num-s 1 :num-a 3}
-   :filter       {:md "filter"        :tex-name `$\mathsf{filter}$`         :properties "Equiv, FP"             :properties-tex `Equiv,~FP`              :num-s 1 :num-a 3}
-   :filter-irreg {:md "filter_irreg"  :tex-name `$\mathsf{filter\_irreg}$`  :properties "Range, Equiv, InvFP"   :properties-tex `Range,~Equiv,~InvFP`    :num-s 1 :num-a 3}
-   :quickhull    {:md "quickhull"     :tex-name `$\mathsf{quickhull}$`      :properties "Range,InvFP,FP"        :properties-tex `Range,~InvFP,~FP,`      :num-s 8 :num-a 21}
-   :bfs          {:md "bfs"           :tex-name `$\mathsf{bfs}$`            :properties "Range,FP,Inj,Mono"     :properties-tex `Range,~Mono,~Inj,~FP`   :num-s 1 :num-a 28}
-   :lavaMD       {:md "lavaMD"        :tex-name `$\mathsf{lavaMD}$`         :properties "Range"                 :properties-tex `Range`                  :num-s 0 :num-a 6}
-   :srad         {:md "srad"          :tex-name `$\mathsf{srad}$`           :properties "Range"                 :properties-tex `Range`                  :num-s 0 :num-a 12}
+  {:max-match    {:md "max_match"     :tex-name `$\mathit{max\_match}$`     :properties "Range, Equiv, Inj, FP" :properties-tex `$\mathsf{Range}$,~$\mathsf{Equiv}$,~$\mathsf{Inj}$,~$\mathsf{FP}$` :num-s 6 :num-a 20 :num-u 7}
+   :mis          {:md "MIS"           :tex-name `$\mathit{MIS}$`            :properties "Range, Mono, For"                 :properties-tex `$\mathsf{Range}$,~$\mathsf{Mono}$,~$\mathsf{For}$`                  :num-s 4 :num-a 20 :num-u 7}
+   :fft          {:md "FFT"           :tex-name `$\mathit{FFT}$`            :properties "Range, Inj"                   :properties-tex `$\mathsf{Range}$,~$\mathsf{Inj}$`                    :num-s 1 :num-a 3 :num-u 2}
+   :primes       {:md "primes"        :tex-name `$\mathit{primes}$`         :properties "Range, FP"             :properties-tex `$\mathsf{Range}$,~$\mathsf{FP}$`              :num-s 3 :num-a 24 :num-u 9}
+   :kmeans-ker   {:md "kmeans_ker"    :tex-name `$\mathit{kmeans\_ker}$`    :properties "Range"                 :properties-tex `$\mathsf{Range}$`                  :num-s 0 :num-a 7 :num-u 4}
+   :partition    {:md "partition"     :tex-name `$\mathit{partition}$`      :properties "Equiv, FP"             :properties-tex `$\mathsf{Equiv}$,~$\mathsf{FP}$`              :num-s 1 :num-a 1 :num-u 1}
+   :partition3   {:md "partition3"    :tex-name `$\mathit{partition3}$`     :properties "Equiv, FP"             :properties-tex `$\mathsf{Equiv}$,~$\mathsf{FP}$`              :num-s 1 :num-a 2 :num-u 2}
+   :seg-part     {:md "seg_partition" :tex-name `$\mathit{seg\_partition}$` :properties "Range, Equiv, FP"      :properties-tex `$\mathsf{Range}$,~$\mathsf{Equiv}$,~$\mathsf{FP}$`       :num-s 2 :num-a 10 :num-u 6}
+   :filter       {:md "filter"        :tex-name `$\mathit{filter}$`         :properties "Equiv, FP"             :properties-tex `$\mathsf{Equiv}$,~$\mathsf{FP}$`              :num-s 1 :num-a 2 :num-u 2}
+   :filter-irreg {:md "filter_irreg"  :tex-name `$\mathit{filter\_irreg}$`  :properties "Range, Equiv, InvFP"   :properties-tex `$\mathsf{Range}$,~$\mathsf{Equiv}$,~$\mathsf{InvFP}$`    :num-s 2 :num-a 7 :num-u 5}
+   :quickhull    {:md "quickhull"     :tex-name `$\mathit{quickhull}$`      :properties "Range, InvFP, FP"        :properties-tex `$\mathsf{Range}$,~$\mathsf{InvFP}$,~$\mathsf{FP}$`      :num-s 8 :num-a 17 :num-u 12}
+   :bfs          {:md "BFS"           :tex-name `$\mathit{BFS}$`            :properties "Range, Mono, Inj, FP, For"     :properties-tex `$\mathsf{Range}$,~$\mathsf{Mono}$,~$\mathsf{Inj}$,~$\mathsf{FP}$,~$\mathsf{For}$`   :num-s 4 :num-a 28 :num-u 8}
+   :lavaMD       {:md "lavaMD"        :tex-name `$\mathit{lavaMD}$`         :properties "Range"                 :properties-tex `$\mathsf{Range}$`                  :num-s 0 :num-a 6 :num-u 3}
+   :srad         {:md "srad"          :tex-name `$\mathit{srad}$`           :properties "Range"                 :properties-tex `$\mathsf{Range}$`                  :num-s 0 :num-a 12 :num-u 3}
 })
 
 # Formatting helpers
@@ -123,7 +124,7 @@
 
 (defn render-markdown-verify [verify]
   (defn v [key field] (get-in verify [key field]))
-  (def headers ["Program" "Properties" "Safe" "#S" "#A" "Check time" "% Compile"])
+  (def headers ["Program" "Properties" "Safe" "#S" "#A" "#U" "Check time" "% Compile"])
   (def rows
     (map (fn [key]
            (def m (program-meta key))
@@ -132,6 +133,7 @@
             (if (get-in verify [key :safe]) "✓" "✗")
             (string (m :num-s))
             (string (m :num-a))
+            (string (m :num-u))
             (fmt-secs (v key :prop-time))
             (fmt-pct  (v key :pct))])
          program-order))
@@ -151,7 +153,7 @@
             ["movielens" "nytimes" "scrna"])
       ;(map (fn [sz]
               (def entry (get partition sz @{}))
-              ["partition2" sz
+              ["partition" sz
                (fmt-ms (get entry :dyn))
                (fmt-speedup (get entry :dyn) (get entry :static))
                (fmt-speedup (get entry :static) (get entry :static-opt))])
@@ -169,87 +171,99 @@
 
 # LaTeX rendering
 # ------------------------------------------------------------------------------
-(defn render-latex-figure [verify perf]
-  (defn v [key field] (get-in verify [key field]))
-  (def kmeans    (get perf :kmeans    @{}))
-  (def partition (get perf :partition2 @{}))
+(defn fmt-secs-si [n]
+  (cond
+    (nil? n) "---"
+    (< n 0.05) `$<$\SI{0.1}{\second}`
+    (string/format `\SI{%.1f}{\second}` n)))
 
-  # Left table rows
-  (def verify-rows
+(defn fmt-pct-si [n]
+  (if n (string/format `\SI{%d}{\percent}` (math/round n)) "---"))
+
+(defn render-latex-verify [verify]
+  (defn v [key field] (get-in verify [key field]))
+  (def rows
     (map (fn [key]
            (def m (program-meta key))
-           (string/format "  %s & %s & %s & %d & %d & %s & %s \\\\"
+           (string/format "%s & %s & %s & %d & %d & %d & %s & %s \\\\"
              (m :tex-name)
              (m :properties-tex)
              (if (get-in verify [key :safe]) `$\checkmark$` `$\times$`)
              (m :num-s)
              (m :num-a)
-             (fmt-secs (v key :prop-time))
-             (fmt-pct-tex (v key :pct))))
+             (m :num-u)
+             (fmt-secs-si (v key :prop-time))
+             (fmt-pct-si (v key :pct))))
          program-order))
+  (string/join
+    [`\begin{table*}[t]`
+     `\centering`
+     `\small`
+     `\begin{tabular}{lrrrrrrr}`
+     `                       & \textsc{Properties \&} &               &              &              &              & \textsc{Check} & \textsc{\% of Com-}\\`
+     `\textsc{Program}       & \textsc{annotations}   & \textsc{Safe} & \textsc{\#S} & \textsc{\#A} & \textsc{\#U} & \textsc{time}  & \textsc{pile time}\\`
+     `\midrule`
+     ;rows
+     `\end{tabular}`
+     `\caption{%`
+     `  Evaluation summary of verified properties.`
+     `  FP abbreviates FiltPart.`
+     `  \textsc{Safe}: all indexing and scatters are verified.`
+     `  \textsc{\#S} and \textsc{\#A} count scatters and annotations (excluding annotations of the $\True$ property).`
+     `  \textsc{\#U} counts the unique annotations among them (up to variable`
+     `  renaming).`
+     `  Check time measures \system's total runtime on an Apple M4 chip (i.e.,`
+     `  inferring index functions, inferring properties, rewriting, and solving`
+     `  queries).`
+     `  Compile time includes check time.}`
+     `\label{tab:eval:verify}`
+     `\end{table*}`]
+    "\n"))
 
-  # Right table rows: kmeans
-  (def kmeans-rows
-    (map (fn [ds]
-           (def entry (get kmeans ds @{}))
-           (string/format `  \hspace{0.5em} %s & %s & %s \\`
-             ds
-             (fmt-ms-tex (get entry :dyn))
-             (fmt-speedup-tex (get entry :dyn) (get entry :static))))
-         ["movielens" "nytimes" "scrna"]))
-
-  # Right table rows: partition2
-  (def part-rows
-    (map (fn [sz]
-           (def entry (get partition sz @{}))
-           (string/format `  \hspace{0.5em} %s & %s & %s & %s \\`
-             sz
+(defn render-latex-perf [perf]
+  (def kmeans    (get perf :kmeans    @{}))
+  (def partition (get perf :partition2 @{}))
+  (defn rows [name ks entry-fn opt?]
+    (map (fn [i]
+           (def k (get ks i))
+           (def entry (entry-fn k))
+           (string/format "%s & %s & %s & %s & %s \\\\"
+             (if (= i 0) name "")
+             k
              (fmt-ms-tex (get entry :dyn))
              (fmt-speedup-tex (get entry :dyn) (get entry :static))
-             (fmt-speedup-opt-tex (get entry :static) (get entry :static-opt))))
-         ["50M" "100M" "200M"]))
-
+             (if opt? (fmt-speedup-opt-tex (get entry :static) (get entry :static-opt)) "")))
+         (range (length ks))))
   (string/join
-    [`\begin{figure}`
-     `\footnotesize`
-     `\begin{tabular}{lrrrrrr}`
-     `\vspace{-0.5em}`
-     `                       &                        &               &              &              &                & \textsc{\% of}\\`
-     `\vspace{-0.5em}`
-     `                       & \textsc{Properties \&} &               &              &              & \textsc{Check} & \textsc{Compile}\\`
-     `\textsc{Program}       & \textsc{annotations}   & \textsc{Safe} & \textsc{\#S} & \textsc{\#A} & \textsc{time}  & \textsc{time}\\`
-     `\hline`
-     ;verify-rows
+    [`\begin{table}`
+     `\centering`
+     `\begin{tabular}{llrrr}`
+     `\textsc{Program} & \textsc{Data} & \textsc{Dynamic \ ($ms$)} & \textsc{Static} & $+$\textsc{Opt} \\`
+     `\midrule`
+     ;(rows `$\mathit{kmeans\_ker}$` ["movielens" "nytimes" "scrna"] |(get kmeans $ @{}) false)
+     `\addlinespace`
+     ;(rows `$\mathit{partition}$` ["50M" "100M" "200M"] |(get partition $ @{}) true)
      `\end{tabular}`
-     `\begin{tabular}{lrrr}`
-     `\vspace{-0.3em}`
-     `\textsc{Program}     & \textsc{Dyn.}   & \multicolumn{2}{c}{\textsc{Speedup}}  \\`
-     `\textsc{\& Data}     & \textsc{($ms$)} & \textsc{Static} & $+$\textsc{Opt}\\`
-     `\hline`
-     `  $\mathsf{kmeans\_ker}$ & \\`
-     ;kmeans-rows
-     `  $\mathsf{partition2}$ & \\`
-     ;part-rows
-     `\end{tabular}`
-     `\caption{`
-     `  Left:`
-     `  Summary of evaluated programs.`
-     `  FP abbreviates FiltPart.`
-     `  \textsc{Safe} indicates whether all indexing and scatters are verified.`
-     `  \textsc{\#S} and \textsc{\#A} denote scatters and annotations.`
-     `  Check time measures PropProp's runtime (Apple M4 chip).`
-     `  Right: NVIDIA A100 performance with dynamic checks (\textsc{Dyn.}) as baseline.`
+     `\caption{%`
+     `  NVIDIA A100 performance with dynamic checks (\textsc{Dynamic}) as baseline.`
      `  \textsc{Static} shows speedup over dynamic checks.`
-     `  \textsc{+Opt} additionally removes scattered array initialization (speedup over \textsc{Static}).`
-     `}`
-     `\label{tab:eval}`
-     `\end{figure}`]
+     `  \textsc{+Opt} additionally removes scattered array initialization`
+     `  (speedup over \textsc{Static}).}`
+     `\label{tab:eval:perf}`
+     `\end{table}`]
     "\n"))
+
+(defn render-latex-figure [verify perf]
+  (string (render-latex-verify verify) "\n\n" (render-latex-perf perf) "\n"))
 
 (defn render-latex-document [verify perf]
   (string/join
     [`\documentclass{article}`
      `\usepackage{amssymb}`
+     `\usepackage{booktabs}`
+     `\usepackage{siunitx}`
+     `\providecommand{\system}{PropProp}`
+     `\providecommand{\True}{\mathrm{true}}`
      `\begin{document}`
      (render-latex-figure verify perf)
      `\end{document}`]
