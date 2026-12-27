@@ -30,10 +30,8 @@ ghost predicate InvPart(xs: seq<int>, p: int -> bool, inds: seq<int>, split: int
  * valid way to write this for a user.)
  *
  * Crucially, this way of writing the function does not let us apply the
- * ComplementarySumsLemma (as was done in partition_inds). Nor is it clear what
- * an alternative lemma would be here; I've attempted (variations) of
- *   trues_at_and_before[i] + trues_at_and_after[i] - 1 < n.
- * but was unable to verify this.
+ * ComplementarySumsLemma (as was done in partition_inds), and the lemmas
+ * below do not suffice; verification times out.
  */
 method partition_inds_rev_scan(p: int -> bool, xs: seq<int>) returns (split: int, inds: seq<int>)
     ensures InvPart(xs, p, inds, split)
@@ -66,7 +64,7 @@ method partition_inds_rev_scan(p: int -> bool, xs: seq<int>) returns (split: int
     assert forall i :: 0 <= i < |xs| ==> -1 <= indsT[i] <= i;
 
     // We know the ith pos would be false here, so trues_at_and_after counts trues _after_.
-    var indsF := map2((i,t) => i + t, seq(|xs|, i => i), trues_at_and_after);
+    var indsF := seq(|xs|, j requires 0 <= j < |xs| => j + trues_at_and_after[|xs|-1-j]);
 
     inds := map3((c, t, f) => if c then t else f, conds, indsT, indsF);
 }

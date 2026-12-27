@@ -5,7 +5,7 @@ and example data-parallel-style programs in Dafny.
 
 - `soacs.dfy`: Defines/specifies Second-Order Array Combinators (SOACs).
 - `sec1/`: Programs that Dafny can successfully verify via manual proofs.
-- `sec2/`: Programs that Dafny cannot verify, even with substantial manual guidance and lemmas.
+- `sec2/`: Programs that we failed to verify, even with manual guidance and lemmas.
 - `sec3/`: Programs highlighting the difficulty of verifying scatter.
 - `unverified_minimal_examples.dfy`: Minimal examples essential to data-parallel programming that Dafny cannot automatically verify.
 
