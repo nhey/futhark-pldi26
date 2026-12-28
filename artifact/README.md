@@ -93,7 +93,8 @@ Inside the container, run `bench.janet` with the appropriate options:
 
 Section 2 compares PropProp against Dafny. The `dafny/` directory contains the
 programs: `soacs.dfy` and `sec1/` should verify; `sec2/`, `sec3/`, and
-`unverified_minimal_examples.dfy` should fail.
+`unverified_minimal_examples.dfy` should fail---except the file
+`sec2/partition_inds_rev_scan_extra_lemmas.dfy`, which should verify.
 
 ```
 $ janet dafny.janet

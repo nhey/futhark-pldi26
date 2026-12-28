@@ -2,7 +2,8 @@
 
 # Runs Dafny verification for Section 2 programs.
 # Programs in soacs.dfy and sec1/ should succeed; sec2/, sec3/, and
-# unverified_minimal_examples.dfy are expected to fail.
+# unverified_minimal_examples.dfy are expected to fail, except for
+# sec2/partition_inds_rev_scan_extra_lemmas.dfy.
 
 (import ./util)
 
@@ -22,6 +23,7 @@
    ["sec1/partition_inds_verbose.dfy"                   true]
    ["sec2/exclusive_prefix_sum.dfy"                     false]
    ["sec2/partition_inds_rev_scan.dfy"                  false]
+   ["sec2/partition_inds_rev_scan_extra_lemmas.dfy"     true]
    ["sec2/partition_inds_rev_scan_verbose.dfy"          false]
    ["sec3/partition.dfy"                                false]
    ["sec3/partition_gather_sigma.dfy"                   false]
